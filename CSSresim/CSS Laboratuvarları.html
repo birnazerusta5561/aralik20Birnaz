@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>CSS Laboratuvarları</title>
+<meta name="claude:search" content="Öğrenciler için CSS laboratuvarları ana sayfası. Padding ve margin, metin işlemleri, çerçeve, arka plan ve gradient, görünürlük, boyutlandırma ve overflow, display, flexbox ve grid konularında etkileşimli uygulamalara bağlantılar içerir.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--zemin:#f6f7fb;--kart:#fff;--yazi:#1d2433;--soluk:#5b6479;--cizgi:#d9deea;--vurgu:#3b5bdb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--zemin:#0f1420;--kart:#171e2e;--yazi:#e6eaf5;--soluk:#9aa5bf;--cizgi:#2a3350;--vurgu:#748ffc}}
+:root[data-theme="dark"]{--zemin:#0f1420;--kart:#171e2e;--yazi:#e6eaf5;--soluk:#9aa5bf;--cizgi:#2a3350;--vurgu:#748ffc}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--zemin);color:var(--yazi);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.sarmal{max-width:960px;margin:0 auto;padding:24px 16px}
+h1{font-size:26px;margin:0 0 4px}
+.altbaslik{color:var(--soluk);margin:0 0 20px}
+.izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.kutu-baglanti{display:block;background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:16px;color:inherit;text-decoration:none}
+.kutu-baglanti:hover{border-color:var(--vurgu)}
+.simge{font-size:30px;line-height:1}
+.kutu-baglanti h2{font-size:17px;margin:8px 0 4px}
+.kutu-baglanti p{margin:0;color:var(--soluk);font-size:14px}
+</style>
+</head>
+<body>
+<div class="sarmal">
+  <h1>CSS Laboratuvarları</h1>
+  <p class="altbaslik">Bir konu seç, hazır örnekleri dene, kodu kendin değiştir.</p>
+  <div class="izgara">
+    <a class="kutu-baglanti" href="https://claude.ai/artifact/TG8YMkSedXfTEToNKdmW8w" target="_blank" rel="noopener"><div class="simge">📦</div><h2>Padding ve Margin</h2><p>İç ve dış boşluk, kısa yazımlar, inline ve block yönleri.</p></a>
+    <a class="kutu-baglanti" href="https://claude.ai/artifact/HicLTnVztijsUAcKUQgMYd" target="_blank" rel="noopener"><div class="simge">🔤</div><h2>Metin İşlemleri</h2><p>Yazı tipi, renk, hizalama, süsleme, aralık ve gölge.</p></a>
+    <a class="kutu-baglanti" href="https://claude.ai/artifact/FR6LqYD8wm77Joq56g9yx3" target="_blank" rel="noopener"><div class="simge">🖼️</div><h2>Çerçeve ve Köşe</h2><p>border, border-radius, outline ve box-shadow.</p></a>
+    <a class="kutu-baglanti" href="https://claude.ai/artifact/H2ioLgwyVHNMstGdEp55Li" target="_blank" rel="noopener"><div class="simge">🎨</div><h2>Arka Plan ve Gradient</h2><p>Renkler, doğrusal, dairesel ve konik gradient, desenler.</p></a>
+    <a class="kutu-baglanti" href="https://claude.ai/artifact/2KQK6U1yZnNZNiWg45dz4H" target="_blank" rel="noopener"><div class="simge">👁️</div><h2>Görünürlük</h2><p>visibility, display none, opacity, hover ve transition.</p></a>
+    <a class="kutu-baglanti" href="https://claude.ai/artifact/65LsanP8BGeT2JgRg9ksUy" target="_blank" rel="noopener"><div class="simge">📐</div><h2>Boyutlandırma ve Overflow</h2><p>width, height, min / max, box-sizing ve taşma ayarları.</p></a>
+    <a class="kutu-baglanti" href="https://claude.ai/artifact/Fq7zkJVNxEsW9sdMVb4qDr" target="_blank" rel="noopener"><div class="simge">🧱</div><h2>Display</h2><p>block, inline, inline-block, none, flex, grid ve table.</p></a>
+    <a class="kutu-baglanti" href="https://claude.ai/artifact/NfGYXXyCiWEf4Rh7BzYABg" target="_blank" rel="noopener"><div class="simge">↔️</div><h2>Flexbox</h2><p>Yön, hizalama, satır kırma, gap ve öğe özellikleri.</p></a>
+    <a class="kutu-baglanti" href="https://claude.ai/artifact/PLNJi51HnwebqhGSXcxn9g" target="_blank" rel="noopener"><div class="simge">▦</div><h2>Grid</h2><p>Sütun, satır, fr birimi, yerleştirme ve alan adlarıyla düzen.</p></a>
+  </div>
+</div>
+</body>
+</html>

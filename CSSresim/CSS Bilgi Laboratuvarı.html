@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>CSS Bilgi Laboratuvarı</title>
+<meta name="claude:search" content="Öğrenciler için görsel CSS bilgi sayfası. Solda açılır menü, sağda resimli kartlar vardır. Yönler, köşe noktaları, kutu modeli, padding, margin, border ve border-radius komutlarının tek, 2, 3 ve 4 değerli kullanımlarını renkli çizimlerle anlatır.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--zemin:#f6f7fb;--kart:#fff;--yazi:#1d2433;--soluk:#5b6479;--cizgi:#d9deea;--vurgu:#3b5bdb;--vurguYazi:#fff;--kod:#0f172a;--kodYazi:#e2e8f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--zemin:#0f1420;--kart:#171e2e;--yazi:#e6eaf5;--soluk:#9aa5bf;--cizgi:#2a3350;--vurgu:#748ffc;--vurguYazi:#0f1420}}
+:root[data-theme="dark"]{--zemin:#0f1420;--kart:#171e2e;--yazi:#e6eaf5;--soluk:#9aa5bf;--cizgi:#2a3350;--vurgu:#748ffc;--vurguYazi:#0f1420}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--zemin);color:var(--yazi);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.sarmal{max-width:1200px;margin:0 auto;padding:12px}
+h1{font-size:22px;margin:0}
+.altbaslik{color:var(--soluk);margin:2px 0 12px;font-size:14px}
+.gizli{display:none!important}
+.ana{display:grid;grid-template-columns:250px minmax(0,1fr);gap:14px;align-items:start}
+.menu{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:8px;position:sticky;top:8px;max-height:calc(100dvh - 24px);overflow:auto}
+.grup-dugme,.alt-dugme{display:flex;align-items:center;width:100%;font:inherit;color:var(--yazi);background:none;border:0;border-radius:8px;cursor:pointer;text-align:left;padding:8px 10px}
+.grup-dugme{font-weight:700;gap:8px}
+.grup-dugme:hover,.alt-dugme:hover{background:color-mix(in srgb,var(--vurgu) 10%,transparent)}
+.grup-dugme .ok{margin-left:auto;transition:transform .2s;color:var(--soluk)}
+.grup-dugme[aria-expanded="true"] .ok{transform:rotate(90deg)}
+.grup-dugme.secili{color:var(--vurgu)}
+.alt{display:none;margin:0 0 6px 12px;padding-left:8px;border-left:2px solid var(--cizgi)}
+.alt.acik{display:block}
+.alt-dugme{font-size:14px;padding:6px 10px;color:var(--soluk)}
+.alt-dugme.secili{background:var(--vurgu);color:var(--vurguYazi)}
+.sag h2{font-size:20px;margin:0 0 2px}
+.sag .aciklama{color:var(--soluk);margin:0 0 12px}
+.kartlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.kart{display:block;background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:10px;color:inherit;text-decoration:none}
+.kart:hover{border-color:var(--vurgu)}
+.kart.vurgulu{border-color:var(--vurgu);box-shadow:0 0 0 3px color-mix(in srgb,var(--vurgu) 30%,transparent)}
+.kart h3{font-size:15px;margin:8px 0 4px}
+.kart code,.kodsatiri{display:block;background:var(--kod);color:var(--kodYazi);border-radius:6px;padding:4px 8px;font:13px ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:nowrap}
+.resim{background:#fff;border-radius:8px;height:170px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#1d2433}
+.kucult{zoom:0.6}
+.giris{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.giris button{font:inherit;text-align:left;background:var(--kart);color:var(--yazi);border:1px solid var(--cizgi);border-radius:12px;padding:14px;cursor:pointer}
+.giris button:hover{border-color:var(--vurgu)}
+.giris .simge{font-size:28px}
+.giris b{display:block;margin-top:4px}
+.giris span{font-size:13px;color:var(--soluk)}
+/* anlatım sayfası */
+.detay{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:16px}
+.geri{display:inline-block;color:var(--vurgu);text-decoration:none;font-weight:600;margin-bottom:8px}
+.detay h2{font-size:24px;margin:0}
+.yol{color:var(--soluk);font-size:14px;margin:0 0 10px}
+.iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:12px}
+.buyuk{background:#fff;border-radius:10px;min-height:300px;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;color:#1d2433}
+.buyuk .zoom{zoom:1.2}
+.anlatim h3{font-size:15px;margin:0 0 6px;color:var(--soluk);text-transform:uppercase;letter-spacing:0.5px}
+.anlatim ol{margin:0 0 14px;padding-left:22px}
+.anlatim li{margin-bottom:6px}
+.ipucu{background:color-mix(in srgb,var(--vurgu) 12%,transparent);border-left:4px solid var(--vurgu);border-radius:6px;padding:8px 12px;font-size:14px}
+.gezinti{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+.gezinti a{color:var(--vurgu);text-decoration:none;font-weight:600}
+/* çizimler */
+.kd{display:grid;grid-template-columns:auto auto auto;grid-template-areas:". t ." "l g r" ". b .";gap:8px;align-items:center;justify-items:center;font:13px system-ui,sans-serif}
+.a-t{grid-area:t}.a-l{grid-area:l}.a-r{grid-area:r}.a-b{grid-area:b}
+.kd .g{grid-area:g;position:relative}
+.kd-r{grid-template-columns:1fr 1fr;grid-template-areas:"tl tr" "g g" "bl br";width:230px}
+.kd-r .g{justify-self:center}
+.a-tl{grid-area:tl;justify-self:start}.a-tr{grid-area:tr;justify-self:end}.a-bl{grid-area:bl;justify-self:start}.a-br{grid-area:br;justify-self:end}
+.cip{display:inline-block;font:700 12px/1 system-ui,sans-serif;font-style:normal;color:#fff;padding:5px 8px;border-radius:10px;white-space:nowrap;min-height:22px}
+.ic{min-width:96px;min-height:46px;background:#74c0fc;color:#0b2a44;font:700 14px/46px system-ui,sans-serif;text-align:center}
+.rk{width:150px;height:96px;background:#d0ebff;border:3px solid #1c3d7a}
+.nokta{position:absolute;width:14px;height:14px;border-radius:50%;background:#e03131;border:2px solid #fff;box-shadow:0 0 0 1px #e03131}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font:12px system-ui,sans-serif;margin-top:10px;justify-content:center}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px;border:1px solid #0003}
+.barlar{width:290px;font:12px system-ui,sans-serif}
+.bar{display:flex;height:40px;border-radius:4px;overflow:hidden}
+.seg{display:flex;align-items:center;justify-content:center;font-weight:700}
+.parantez{border-top:3px solid #e03131;text-align:center;color:#e03131;font-weight:700;margin-bottom:6px;padding-top:2px}
+.toplam{margin:8px 0 0;font-weight:700;text-align:center}
+.serit{display:flex;align-items:center;gap:8px;width:300px;padding:14px;border:2px dashed #868e96;background:#f8f9fa}
+.serit .cip{flex:1;text-align:center}
+.cuk{width:110px;height:50px;background:#74c0fc;border:3px solid #1c3d7a;font:700 12px/44px system-ui,sans-serif;text-align:center}
+.parca{display:flex;gap:8px;justify-content:center;font:700 14px system-ui,sans-serif}
+.parca b{color:#fff;padding:8px 12px;border-radius:8px}
+.etiketler{display:flex;gap:8px;justify-content:center;font:12px system-ui,sans-serif;color:#5b6479;margin:4px 0 8px}
+.etiketler span{width:84px;text-align:center}
+.ok-asagi{text-align:center;font-size:22px;color:#5b6479}
+.orn{margin:0 auto;width:130px;height:50px;background:#d0ebff;text-align:center;font:600 13px/44px system-ui,sans-serif}
+.stiller{display:grid;grid-template-columns:repeat(3,92px);gap:12px;font:600 12px system-ui,sans-serif}
+.stiller div{height:56px;background:#d0ebff;text-align:center;line-height:46px}
+.sekiller{display:flex;gap:20px;align-items:center;font:600 12px system-ui,sans-serif;text-align:center}
+.sekiller div{background:#d0ebff;border:3px solid #1c3d7a;line-height:90px}
+@media (max-width:820px){
+ .ana{grid-template-columns:1fr}
+ .menu{position:static;max-height:none}
+ .iki{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="sarmal">
+  <h1>CSS Bilgi Laboratuvarı</h1>
+  <p class="altbaslik">Soldan bir komut seç, resme tıkla, anlatım sayfası açılsın.</p>
+  <div class="ana" id="ana">
+    <nav class="menu" id="menu" aria-label="Komutlar"></nav>
+    <section class="sag" id="sag"></section>
+  </div>
+  <article class="detay gizli" id="detay"></article>
+</div>
+
+<script>
+var RENK=["#e03131","#1c64f2","#2b8a3e","#f08c00"],RENKAD=["kırmızı","mavi","yeşil","turuncu"];
+var TR=["üst","sağ","alt","sol"],EN=["top","right","bottom","left"];
+var KTR=["sol üst","sağ üst","sağ alt","sol alt"],KEN=["top-left","top-right","bottom-right","bottom-left"];
+var GRUPLAR=[],KONU={};
+function grup(id,ad,simge,ac){var g={id:id,ad:ad,simge:simge,ac:ac,konular:[]};GRUPLAR.push(g);return g}
+function konu(g,t){t.grup=g.id;g.konular.push(t);KONU[t.id]=t}
+function esle(n){return [[0,0,0,0],[0,1,0,1],[0,1,2,1],[0,1,2,3]][n-1]}
+function px(a){return a.map(function(v){return v+"px"}).join(" ")}
+function chipler(s,ix){return s.map(function(v,i){return ix[i]<0?"":v+"px"})}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+var DEG=[[20],[10,30],[10,30,20],[10,30,20,40]],BDEG=[[8],[4,12],[4,12,8],[4,12,8,16]];
+function adimlar(n,v,u){return [
+ ["Tek değer yazılırsa dört kenara birden uygulanır.","Üst, sağ, alt ve sol kenarların hepsi "+v[0]+"px olur."],
+ ["1. değer ("+RENKAD[0]+"): üst ve alt kenar = "+v[0]+"px.","2. değer ("+RENKAD[1]+"): sağ ve sol kenar = "+v[1]+"px.","Akılda tut: önce dikey (üst-alt), sonra yatay (sağ-sol)."],
+ ["1. değer ("+RENKAD[0]+"): üst kenar = "+v[0]+"px.","2. değer ("+RENKAD[1]+"): sağ ve sol kenar = "+v[1]+"px (ikisi birden).","3. değer ("+RENKAD[2]+"): alt kenar = "+v[2]+"px."],
+ ["Saat yönünde ilerle: üst, sağ, alt, sol.","1. üst ("+RENKAD[0]+") = "+v[0]+"px, 2. sağ ("+RENKAD[1]+") = "+v[1]+"px, 3. alt ("+RENKAD[2]+") = "+v[2]+"px, 4. sol ("+RENKAD[3]+") = "+v[3]+"px.","Kolay hatırlama: TRBL (TRouBLe): Top, Right, Bottom, Left."]
+][n]}
+var ADAD=["tek değer","2 değer","3 değer","4 değer"];
+function ozellik(g,o){
+ [3,0,1,2].forEach(function(i){
+  var s=[0,0,0,0],ix=[-1,-1,-1,-1];s[i]=o.tek;ix[i]=0;
+  konu(g,{id:o.id+"-"+EN[i],ad:o.ad+" · "+EN[i],kod:o.tekKod(EN[i],o.tek),vis:{t:"kutu",zone:o.zone,s:s,idx:ix,chips:chipler(s,ix)},
+   adim:[EN[i]+" = "+TR[i]+" kenar.","Yalnızca "+TR[i]+" kenara uygulanır, diğer kenarlar etkilenmez.","Resimde "+TR[i]+" kenar "+RENKAD[0]+" renkle gösterildi."],ipucu:o.ipucu});
+ });
+ o.d.forEach(function(v,n){
+  var ix=esle(n+1),s=ix.map(function(k){return v[k]});
+  konu(g,{id:o.id+"-"+(n+1),ad:o.ad+" · "+ADAD[n],kod:o.kisaKod(v),vis:{t:"kutu",zone:o.zone,s:s,idx:ix,chips:chipler(s,ix)},adim:adimlar(n,v),ipucu:o.ipucu});
+ });
+ if(o.ib){
+  [["inline","sol ve sağ (yatay)",[0,40,0,20],[-1,1,-1,0],"başlangıç (inline-start) = sol","bitiş (inline-end) = sağ"],["block","üst ve alt (dikey)",[20,0,40,0],[0,-1,1,-1],"başlangıç (block-start) = üst","bitiş (block-end) = alt"]].forEach(function(b){
+   var s=b[2],ix=b[3];
+   konu(g,{id:o.id+"-"+b[0],ad:o.ad+"-"+b[0],kod:o.id+"-"+b[0]+": 20px 40px;",vis:{t:"kutu",zone:o.zone,s:s,idx:ix,chips:chipler(s,ix)},
+    adim:[b[0]+" yönü: "+b[1]+" kenarlar.","1. değer (20px, "+RENKAD[0]+"): "+b[4]+".","2. değer (40px, "+RENKAD[1]+"): "+b[5]+".","Tek değer yazılırsa ikisine de uygulanır: "+o.id+"-"+b[0]+": 20px;"],
+    ipucu:b[0]=="inline"?"inline, yazının aktığı yöndür. Türkçe gibi soldan sağa yazılan dillerde yatay yöndür.":"block, satırların üst üste dizildiği yöndür. Soldan sağa yazılan dillerde dikey yöndür."});
+  });
+ }
+}
+/* Yönler */
+var gY=grup("yonler","Yönler","🧭","Dört temel yön: left, right, top, bottom. CSS’te kenarlarla ilgili hemen her özellik bu kelimelerle yazılır.");
+[3,1,0,2].forEach(function(i){
+ var s=[3,3,3,3],ix=[-1,-1,-1,-1];s[i]=14;ix[i]=0;var ch=["","","",""];ch[i]=EN[i]+" = "+TR[i];
+ konu(gY,{id:"yon-"+EN[i],ad:EN[i]+" ("+TR[i]+")",kod:"padding-"+EN[i]+": 20px;",vis:{t:"kutu",zone:"yon",s:s,idx:ix,chips:ch,ic:["↑","→","↓","←"][i]},
+  adim:[EN[i]+" İngilizce’de “"+TR[i]+"” demektir.","Kutunun "+TR[i]+" kenarını gösterir.","padding-"+EN[i]+", margin-"+EN[i]+", border-"+EN[i]+" gibi özelliklerde yön adı en sona eklenir."],ipucu:"Dört yön: top (üst), right (sağ), bottom (alt), left (sol)."});
+});
+/* Noktalar */
+var gN=grup("noktalar","Noktalar (köşeler)","📍","İki yön birleşince köşe noktası oluşur. Örneğin left + top, sol üst köşedir.");
+[[3,0,"tl"],[1,0,"tr"],[1,2,"br"],[3,2,"bl"]].forEach(function(p,k){
+ var s=[3,3,3,3],ix=[-1,-1,-1,-1],ch=["","","",""];s[p[0]]=14;s[p[1]]=14;ix[p[0]]=1;ix[p[1]]=0;ch[p[0]]=EN[p[0]];ch[p[1]]=EN[p[1]];
+ var ad=EN[p[1]]+" "+EN[p[0]];
+ konu(gN,{id:"nokta-"+EN[p[0]]+"-"+EN[p[1]],ad:ad+" ("+KTR[k]+")",kod:"background-position: "+EN[p[0]]+" "+EN[p[1]]+";",vis:{t:"kutu",zone:"yon",s:s,idx:ix,chips:ch,dots:[p[2]],ic:["↖","↗","↘","↙"][k]},
+  adim:[EN[p[0]]+" ("+TR[p[0]]+") ve "+EN[p[1]]+" ("+TR[p[1]]+") birleşince "+KTR[k]+" köşe olur.","Köşe noktası resimde kırmızı daireyle gösterildi.","border-radius’ta bu köşe border-"+KEN[k]+"-radius adıyla yazılır."],
+  ipucu:"background-position: left top ve right bottom gibi kullanımlarda yatay ve dikey yön kelimeleri yan yana yazılır."});
+});
+konu(gN,{id:"nokta-saat",ad:"Saat yönü sırası",kod:"padding: üst sağ alt sol;",vis:{t:"kutu",zone:"yon",s:[12,12,12,12],idx:[0,1,2,3],chips:["1. üst","2. sağ","3. alt","4. sol"],ic:"↻"},
+ adim:["Çok değerli yazımlarda sıra saat yönündedir.","Başlangıç üst kenardır: 1. üst, 2. sağ, 3. alt, 4. sol.","Köşe değerlerinde (border-radius) sıra sol üst köşeden başlar ve saat yönünde devam eder."],ipucu:"TRBL (TRouBLe): Top, Right, Bottom, Left."});
+/* Kutu mantığı */
+var gK=grup("kutu","Kutu mantığı","📦","Her HTML öğesi dört katmanlı bir kutudur: içerik, padding, border ve margin.");
+konu(gK,{id:"kutu-katman",ad:"Kutu katmanları",kod:"içerik > padding > border > margin",vis:{t:"katman"},
+ adim:["Ortada içerik (yazı, resim) vardır: mavi alan.","İçeriği padding sarar: iç boşluk, yeşil alan.","Padding’i border (kenarlık) sarar: koyu çerçeve.","En dışta margin vardır: dış boşluk, turuncu alan."],ipucu:"İçten dışa sırası: içerik, padding, border, margin."});
+konu(gK,{id:"kutu-genislik",ad:"Genişlik hesabı",kod:"width: 200px; padding: 20px; border: 5px;",vis:{t:"bar",bs:"content"},
+ adim:["Varsayılan davranış content-box: width sadece içeriğin genişliğidir.","Padding ve border bunun üstüne eklenir.","200 + 20 + 20 + 5 + 5 = 250px. Kutu ekranda 250px yer kaplar."],ipucu:"Margin toplam genişliğe dahil değildir, kutunun dışında kalır."});
+konu(gK,{id:"kutu-boxsizing",ad:"box-sizing: border-box",kod:"box-sizing: border-box;",vis:{t:"bar",bs:"border"},
+ adim:["border-box ile width padding ve border’ı da kapsar.","width: 200px yazdıysan kutu tam 200px olur.","İçerik alanı kendiliğinden küçülür: 200 − 20 − 20 − 5 − 5 = 150px."],ipucu:"Birçok site * { box-sizing: border-box; } yazarak bütün kutularda bu davranışı açar."});
+/* Padding */
+var gP=grup("padding","Padding (iç boşluk)","🟩","padding, içerik ile border arasındaki iç boşluktur. Arka plan rengi padding alanını da boyar.");
+ozellik(gP,{id:"padding",ad:"padding",zone:"padding",tek:30,d:DEG,ib:true,tekKod:function(e,v){return "padding-"+e+": "+v+"px;"},kisaKod:function(v){return "padding: "+px(v)+";"},ipucu:"padding içeride kalır: kutu büyür ama komşularına olan uzaklık değişmez."});
+/* Margin */
+var gM=grup("margin","Margin (dış boşluk)","🟧","margin, kutunun border’ının dışındaki boşluktur. Kutunun rengi margin’i boyamaz.");
+ozellik(gM,{id:"margin",ad:"margin",zone:"margin",tek:30,d:DEG,ib:true,tekKod:function(e,v){return "margin-"+e+": "+v+"px;"},kisaKod:function(v){return "margin: "+px(v)+";"},ipucu:"margin dışarıda kalır: kutuyu büyütmez, komşularından uzaklaştırır."});
+konu(gM,{id:"margin-auto",ad:"margin: 0 auto",kod:"width: 120px; margin: 0 auto;",vis:{t:"ozel",html:'<div class="serit"><i class="cip" style="background:#f08c00">auto</i><div class="cuk">width: 120px</div><i class="cip" style="background:#f08c00">auto</i></div>'},
+ adim:["Sağ ve sol margin auto olunca boş alan ikisine eşit paylaşılır.","Kutu yatayda ortalanır.","Çalışması için kutunun bir width değeri olmalıdır."],ipucu:"margin: 0 auto; yazımında 0 üst-alt, auto sağ-sol değeridir."});
+/* Border */
+var gB=grup("border","Border (kenarlık)","🔲","border, padding ile margin arasındaki çerçevedir. Kalınlık, stil ve renkten oluşur.");
+konu(gB,{id:"border-kisa",ad:"border kısa yazım",kod:"border: 3px solid #1c3d7a;",vis:{t:"ozel",html:'<div class="parca"><b style="background:#e03131">3px</b><b style="background:#1c64f2">solid</b><b style="background:#2b8a3e">#1c3d7a</b></div><div class="etiketler"><span>kalınlık</span><span>stil</span><span>renk</span></div><div class="ok-asagi">↓</div><div class="orn" style="border:3px solid #1c3d7a">sonuç</div>'},
+ adim:["Üç parça tek satırda yazılır: kalınlık, stil, renk.","Kalınlık (kırmızı): 3px.","Stil (mavi): solid. Yazılmazsa kenarlık görünmez!","Renk (yeşil): #1c3d7a."],ipucu:"Sıra çok önemli değildir ama kalınlık, stil, renk sırası alışkanlık olarak tercih edilir."});
+konu(gB,{id:"border-stil",ad:"border-style değerleri",kod:"border-style: dashed;",vis:{t:"ozel",html:'<div class="stiller">'+["solid","dashed","dotted","double","groove","ridge"].map(function(s){return '<div style="border:5px '+s+' #1c3d7a">'+s+'</div>'}).join("")+'</div>'},
+ adim:["solid: düz çizgi.","dashed: kesik çizgi.","dotted: noktalı çizgi.","double: çift çizgi (en az 3px kalınlık ister).","groove ve ridge: oyuk ve kabartma görünümü."],ipucu:"border-style: none kenarlığı kaldırır."});
+ozellik(gB,{id:"border",ad:"border",zone:"border",tek:8,d:BDEG,tekKod:function(e,v){return "border-"+e+": "+v+"px solid;"},kisaKod:function(v){return "border-width: "+px(v)+";"},ipucu:"border-width yazmadan önce border-style yazılmalıdır, yoksa kenarlık görünmez."});
+/* Border-radius */
+var gR=grup("radius","Border-radius (köşe)","⭕","border-radius köşeleri yuvarlatır. Değerler sol üst köşeden başlayıp saat yönünde ilerler.");
+var RDEG=[[24],[10,40],[10,40,26],[6,20,34,48]];
+RDEG.forEach(function(v,n){
+ var ix=esle(n+1),r=ix.map(function(k){return v[k]});
+ var adm=[["Tek değer dört köşeye birden uygulanır.","Dört köşe de "+v[0]+"px yuvarlanır."],
+  ["1. değer ("+RENKAD[0]+"): sol üst ve sağ alt köşe = "+v[0]+"px.","2. değer ("+RENKAD[1]+"): sağ üst ve sol alt köşe = "+v[1]+"px."],
+  ["1. değer ("+RENKAD[0]+"): sol üst köşe = "+v[0]+"px.","2. değer ("+RENKAD[1]+"): sağ üst ve sol alt köşe = "+v[1]+"px.","3. değer ("+RENKAD[2]+"): sağ alt köşe = "+v[2]+"px."],
+  ["Sol üst köşeden başla, saat yönünde ilerle.","1. sol üst ("+RENKAD[0]+"), 2. sağ üst ("+RENKAD[1]+"), 3. sağ alt ("+RENKAD[2]+"), 4. sol alt ("+RENKAD[3]+").","Her köşe farklı yuvarlaklıkta olabilir."]][n];
+ konu(gR,{id:"radius-"+(n+1),ad:"border-radius · "+ADAD[n],kod:"border-radius: "+px(v)+";",vis:{t:"yuvarlak",r:r,idx:ix,chips:chipler(r,ix)},adim:adm,ipucu:"Kenar değerlerinin sırası (üst, sağ, alt, sol) ile köşe değerlerinin sırası (sol üst, sağ üst, sağ alt, sol alt) birbirine benzer ama başlangıç noktası farklıdır."});
+});
+konu(gR,{id:"radius-kose",ad:"Tek köşe",kod:"border-top-left-radius: 40px;",vis:{t:"yuvarlak",r:[40,0,0,0],idx:[0,-1,-1,-1],chips:["40px","","",""]},
+ adim:["Tek bir köşeyi yuvarlamak için ayrı özellikler vardır:","border-top-left-radius: sol üst","border-top-right-radius: sağ üst","border-bottom-right-radius: sağ alt","border-bottom-left-radius: sol alt"],ipucu:"Önce dikey yön (top ya da bottom), sonra yatay yön (left ya da right) yazılır."});
+konu(gR,{id:"radius-daire",ad:"Daire ve elips",kod:"border-radius: 50%;",vis:{t:"ozel",html:'<div class="sekiller"><div><div style="width:96px;height:96px;border-radius:50%;background:#d0ebff;border:3px solid #1c3d7a"></div>kare + 50%<br>= daire</div><div><div style="width:150px;height:96px;border-radius:50%;background:#d0ebff;border:3px solid #1c3d7a"></div>dikdörtgen + 50%<br>= elips</div></div>'},
+ adim:["% değeri kutunun boyutuna göre hesaplanır.","Genişlik ve yükseklik eşitse (kare) 50% tam daire yapar.","Dikdörtgende aynı değer elips oluşturur."],ipucu:"Daire yapmak için önce kutuyu kare yap: width ve height aynı olsun."});
+
+/* çizimler */
+function kutu(d){
+ var z=d.zone,s=d.s,ix=d.idx,c=d.chips||[];
+ function fr(w,cl){return "border-style:solid;border-width:"+px(w)+";border-color:"+cl.join(" ")}
+ function cs(a){return [0,1,2,3].map(function(i){return ix[i]<0?"transparent":RENK[ix[i]]+(a||"")})}
+ var M=z=="margin"?fr(s,cs("aa")):"border:0 solid transparent";
+ var B=(z=="border"||z=="yon")?fr(s,[0,1,2,3].map(function(i){return ix[i]<0?"#adb5bd":RENK[ix[i]]})):"border:3px solid #1c3d7a";
+ var P=z=="padding"?fr(s,cs("aa")):"border:"+(z=="yon"?14:10)+"px solid #d3f9d8";
+ function ch(i){return c[i]?'<i class="cip" style="background:'+RENK[ix[i]]+'">'+c[i]+'</i>':""}
+ var dots=(d.dots||[]).map(function(k){var p={tl:"left:-8px;top:-8px",tr:"right:-8px;top:-8px",br:"right:-8px;bottom:-8px",bl:"left:-8px;bottom:-8px"}[k];return '<div class="nokta" style="'+p+'"></div>'}).join("");
+ return '<div class="kd"><div class="a-t">'+ch(0)+'</div><div class="a-l">'+ch(3)+'</div><div class="g"><div style="'+M+'"><div style="'+B+'"><div style="'+P+'"><div class="ic">'+(d.ic||"İçerik")+'</div></div></div></div>'+dots+'</div><div class="a-r">'+ch(1)+'</div><div class="a-b">'+ch(2)+'</div></div>';
+}
+function yuvarlak(d){
+ var ix=d.idx,c=d.chips||[];
+ function ch(i){return c[i]?'<i class="cip" style="background:'+RENK[ix[i]]+'">'+c[i]+'</i>':""}
+ var yer=["left:-8px;top:-8px","right:-8px;top:-8px","right:-8px;bottom:-8px","left:-8px;bottom:-8px"];
+ var dots=yer.map(function(p,i){return ix[i]<0?"":'<div class="nokta" style="'+p+';background:'+RENK[ix[i]]+';box-shadow:0 0 0 1px '+RENK[ix[i]]+'"></div>'}).join("");
+ return '<div class="kd kd-r"><div class="a-tl">'+ch(0)+'</div><div class="a-tr">'+ch(1)+'</div><div class="g"><div class="rk" style="border-radius:'+px(d.r)+'"></div>'+dots+'</div><div class="a-bl">'+ch(3)+'</div><div class="a-br">'+ch(2)+'</div></div>';
+}
+function katman(){
+ return '<div><div style="border:24px solid #ffd8a8"><div style="border:6px solid #1c3d7a"><div style="border:24px solid #b2f2bb"><div class="ic" style="min-width:110px">İçerik</div></div></div></div><div class="legend"><span><i style="background:#ffd8a8"></i>margin</span><span><i style="background:#1c3d7a"></i>border</span><span><i style="background:#b2f2bb"></i>padding</span><span><i style="background:#74c0fc"></i>içerik</span></div></div>';
+}
+function bar(d){
+ var cb=d.bs=="content",ic=cb?200:150,k=1.15;
+ var seg=[["#1c3d7a",5,"#fff"],["#b2f2bb",20,"#0b3d1a"],["#74c0fc",ic,"#0b2a44"],["#b2f2bb",20,"#0b3d1a"],["#1c3d7a",5,"#fff"]];
+ var h=seg.map(function(g){return '<div class="seg" style="flex:0 0 '+Math.round(g[1]*k)+'px;background:'+g[0]+';color:'+g[2]+'">'+(g[1]>=18?g[1]:"")+'</div>'}).join("");
+ var sol=cb?Math.round(25*k):0,gen=Math.round((cb?200:200)*k);
+ return '<div class="barlar"><div class="parantez" style="margin-left:'+sol+'px;width:'+gen+'px">width: 200px</div><div class="bar">'+h+'</div><p class="toplam">'+(cb?"200 + 20 + 20 + 5 + 5 = 250px":"toplam = 200px, içerik = 150px")+'</p><div class="legend"><span><i style="background:#1c3d7a"></i>border 5</span><span><i style="background:#b2f2bb"></i>padding 20</span><span><i style="background:#74c0fc"></i>içerik</span></div></div>';
+}
+function gorsel(v){return v.t=="kutu"?kutu(v):v.t=="yuvarlak"?yuvarlak(v):v.t=="katman"?katman():v.t=="bar"?bar(v):v.html}
+
+/* ekran */
+var acik={},aktifGrup=null,aktifKonu=null;
+var elMenu=document.getElementById("menu"),elSag=document.getElementById("sag"),elAna=document.getElementById("ana"),elDetay=document.getElementById("detay");
+function menuCiz(){
+ elMenu.innerHTML=GRUPLAR.map(function(g){
+  var a=acik[g.id];
+  return '<div><button class="grup-dugme'+(aktifGrup==g.id?" secili":"")+'" data-g="'+g.id+'" aria-expanded="'+!!a+'"><span>'+g.simge+'</span>'+g.ad+'<span class="ok">▶</span></button><div class="alt'+(a?" acik":"")+'">'+g.konular.map(function(t){return '<button class="alt-dugme'+(aktifKonu==t.id?" secili":"")+'" data-k="'+t.id+'">'+t.ad+'</button>'}).join("")+'</div></div>';
+ }).join("");
+}
+function sagCiz(){
+ var g=GRUPLAR.filter(function(x){return x.id==aktifGrup})[0];
+ if(!g){elSag.innerHTML='<h2>Hoş geldin</h2><p class="aciklama">Bir konu seç. Menüde alt komutlar açılır, sağda resimleri görürsün. Resme tıklayınca anlatım sayfası açılır.</p><div class="giris">'+GRUPLAR.map(function(x){return '<button data-g="'+x.id+'"><span class="simge">'+x.simge+'</span><b>'+x.ad+'</b><span>'+x.konular.length+' konu</span></button>'}).join("")+'</div>';return}
+ elSag.innerHTML='<h2>'+g.simge+' '+g.ad+'</h2><p class="aciklama">'+g.aciklama()+'</p><div class="kartlar">'+g.konular.map(function(t){return '<a class="kart" id="k-'+t.id+'" href="#'+t.id+'"><div class="resim"><div class="kucult">'+gorsel(t.vis)+'</div></div><h3>'+t.ad+'</h3><code>'+esc(t.kod)+'</code></a>'}).join("")+'</div>';
+}
+GRUPLAR.forEach(function(g){var m=g.ac;g.aciklama=function(){return m}});
+function ana(){
+ var id=location.hash.slice(1),t=KONU[id];
+ if(!t){elDetay.classList.add("gizli");elAna.classList.remove("gizli");return}
+ var g=GRUPLAR.filter(function(x){return x.id==t.grup})[0],i=g.konular.indexOf(t),on=g.konular[i-1],sn=g.konular[i+1];
+ elDetay.innerHTML='<a class="geri" href="#">← Menüye dön</a><p class="yol">'+g.simge+' '+g.ad+' › '+t.ad+'</p><h2>'+t.ad+'</h2><div class="kodsatiri" style="margin-top:8px">'+esc(t.kod)+'</div><div class="iki"><div class="buyuk"><div class="zoom">'+gorsel(t.vis)+'</div></div><div class="anlatim"><h3>Anlatım</h3><ol>'+t.adim.map(function(a){return '<li>'+a+'</li>'}).join("")+'</ol><h3>Dikkat</h3><div class="ipucu">'+t.ipucu+'</div></div></div><div class="gezinti"><span>'+(on?'<a href="#'+on.id+'">← '+on.ad+'</a>':"")+'</span><span>'+(sn?'<a href="#'+sn.id+'">'+sn.ad+' →</a>':"")+'</span></div>';
+ elAna.classList.add("gizli");elDetay.classList.remove("gizli");window.scrollTo(0,0);
+}
+document.addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;
+ var gid=b.getAttribute("data-g"),kid=b.getAttribute("data-k");
+ if(gid){
+  if(b.classList.contains("grup-dugme")&&acik[gid]){acik[gid]=false;if(aktifGrup==gid){aktifGrup=null;aktifKonu=null}}
+  else{acik[gid]=true;aktifGrup=gid;aktifKonu=null}
+  menuCiz();sagCiz();
+ }else if(kid){
+  var t=KONU[kid];aktifKonu=kid;if(aktifGrup!=t.grup){aktifGrup=t.grup;sagCiz()}
+  menuCiz();
+  var k=document.getElementById("k-"+kid);
+  if(k){[].forEach.call(document.querySelectorAll(".kart"),function(x){x.classList.remove("vurgulu")});k.classList.add("vurgulu");k.scrollIntoView({behavior:"smooth",block:"center"})}
+ }
+});
+window.addEventListener("hashchange",ana);
+acik.yonler=true;aktifGrup="yonler";menuCiz();sagCiz();ana();
+</script>
+</body>
+</html>

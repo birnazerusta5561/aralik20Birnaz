@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>CSS Bilgi Laboratuvarı</title>
+    <style>
+        :root {
+            --bg: #eef1f6;
+            --sf: #fff;
+            --tx: #14213d;
+            --mu: #5b6578;
+            --bd: #d5dbe6;
+            --ac: #2f54c9;
+            --act: #e3eafc;
+            --c0: #D85A30;
+            --c1: #378ADD;
+            --c2: #1D9E75;
+            --c3: #BA7517;
+            --mg: #FBE6C8;
+            --pd: #C9EFE0;
+            --ct: #CFE3F8;
+            --bo: #444
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root {
+                --bg: #10141c;
+                --sf: #171c27;
+                --tx: #e8ecf4;
+                --mu: #98a2b8;
+                --bd: #2a3244;
+                --ac: #8fa8ff;
+                --act: #1e2850;
+                --mg: #4a3a1c;
+                --pd: #17493a;
+                --ct: #1d416a;
+                --bo: #c4c4c4
+            }
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--tx);
+            font: 15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif
+        }
+
+        nav {
+            width: 272px;
+            flex: none;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow: auto;
+            background: var(--sf);
+            border-right: 1px solid var(--bd);
+            padding: 18px 12px
+        }
+
+        nav h1 {
+            font-size: 17px;
+            margin: 0 8px 16px
+        }
+
+        nav h1 a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .g>button {
+            all: unset;
+            box-sizing: border-box;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 9px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px
+        }
+
+        .g>button:hover {
+            background: var(--bg)
+        }
+
+        .g>button:focus-visible,
+        a:focus-visible {
+            outline: 2px solid var(--ac);
+            outline-offset: 2px
+        }
+
+        .g>button span {
+            transition: transform .2s;
+            color: var(--mu)
+        }
+
+        .g.open>button span {
+            transform: rotate(90deg)
+        }
+
+        .sub {
+            display: none;
+            margin: 2px 0 8px
+        }
+
+        .g.open .sub {
+            display: block
+        }
+
+        .sub a {
+            display: block;
+            padding: 6px 10px 6px 22px;
+            border-radius: 6px;
+            color: var(--mu);
+            font-size: 14px;
+            text-decoration: none
+        }
+
+        .sub a:hover,
+        .sub a.on {
+            background: var(--act);
+            color: var(--ac)
+        }
+
+        main {
+            flex: 1;
+            min-width: 0;
+            max-width: 1100px;
+            padding: 28px 32px 48px
+        }
+
+        h1.t {
+            font-size: 28px;
+            margin: 0 0 4px
+        }
+
+        h2 {
+            font-size: 24px;
+            margin: 8px 0 6px
+        }
+
+        h3 {
+            font-size: 16px;
+            margin: 28px 0 12px;
+            color: var(--mu)
+        }
+
+        .lead {
+            color: var(--mu);
+            margin: 0 0 18px;
+            max-width: 70ch
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 14px
+        }
+
+        .card {
+            display: block;
+            background: var(--sf);
+            border: 1px solid var(--bd);
+            border-radius: 12px;
+            overflow: hidden;
+            color: inherit;
+            text-decoration: none;
+            transition: transform .15s, border-color .15s
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: var(--ac)
+        }
+
+        .th,
+        .stage {
+            background-color: var(--bg);
+            background-image: linear-gradient(color-mix(in srgb, var(--bd) 60%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--bd) 60%, transparent) 1px, transparent 1px);
+            background-size: 20px 20px
+        }
+
+        .th {
+            height: 170px;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            pointer-events: none
+        }
+
+        .th>div {
+            zoom: var(--z)
+        }
+
+        .card p {
+            margin: 0;
+            padding: 10px 12px;
+            font-weight: 600;
+            font-size: 14px
+        }
+
+        .card small {
+            display: block;
+            color: var(--mu);
+            font: 12px ui-monospace, Consolas, monospace
+        }
+
+        .stage {
+            border: 1px solid var(--bd);
+            border-radius: 12px;
+            padding: 28px;
+            display: grid;
+            place-items: center;
+            overflow: auto;
+            min-height: 250px;
+            margin: 12px 0
+        }
+
+        .bx {
+            position: relative;
+            font-size: 13px
+        }
+
+        .bx.pad {
+            background: var(--pd);
+            border: 2px solid var(--bo)
+        }
+
+        .bx.mar {
+            background: var(--mg);
+            border: 1.5px dashed var(--c3)
+        }
+
+        .in {
+            display: grid;
+            place-items: center;
+            min-width: 110px;
+            min-height: 46px;
+            background: var(--ct);
+            padding: 4px 10px;
+            font-weight: 600;
+            color: var(--tx)
+        }
+
+        .bx.mar .in {
+            border: 2px solid var(--bo)
+        }
+
+        .sl {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font: 600 12px system-ui;
+            font-style: normal
+        }
+
+        .L {
+            padding: 8px 18px 18px;
+            font-size: 12px;
+            color: var(--tx)
+        }
+
+        .L>span {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px
+        }
+
+        .L small {
+            font-weight: 400;
+            opacity: .8;
+            font-size: 12px
+        }
+
+        .pt {
+            position: relative;
+            width: 460px;
+            height: 230px;
+            border: 1.5px dashed var(--mu);
+            border-radius: 6px;
+            color: var(--tx)
+        }
+
+        .pt div {
+            position: absolute;
+            width: 140px;
+            padding: 6px 8px;
+            background: var(--ct);
+            border: 2px solid var(--c1);
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.35
+        }
+
+        .pt small {
+            display: block;
+            font: 11.5px ui-monospace, Consolas, monospace;
+            font-weight: 400
+        }
+
+        .rg {
+            display: grid;
+            grid-template-columns: repeat(2, auto);
+            gap: 18px 30px;
+            color: var(--tx)
+        }
+
+        .rg div {
+            text-align: center;
+            font: 12px/1.5 ui-monospace, Consolas, monospace
+        }
+
+        .rg i {
+            display: block;
+            width: 130px;
+            height: 70px;
+            background: var(--ct);
+            border: 2px solid var(--c1);
+            margin-bottom: 6px
+        }
+
+        .par {
+            width: 340px;
+            border: 1.5px dashed var(--mu);
+            padding: 14px 0;
+            color: var(--tx)
+        }
+
+        .code {
+            background: #161a26;
+            color: #e6e8f2;
+            padding: 14px 16px;
+            border-radius: 10px;
+            font: 14px/1.9 ui-monospace, Menlo, Consolas, monospace;
+            overflow: auto;
+            white-space: pre;
+            margin: 12px 0
+        }
+
+        .tk {
+            font-weight: 600;
+            color: #fff;
+            padding-bottom: 2px
+        }
+
+        .cm {
+            color: #8b93ad
+        }
+
+        code {
+            background: var(--act);
+            color: var(--ac);
+            padding: 1px 6px;
+            border-radius: 5px;
+            font-size: .9em
+        }
+
+        .lg {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 16px;
+            font-size: 13px;
+            color: var(--mu);
+            margin: 4px 0 8px
+        }
+
+        .lg i {
+            display: inline-block;
+            width: 11px;
+            height: 11px;
+            border-radius: 3px;
+            margin-right: 5px;
+            vertical-align: -1px
+        }
+
+        .pn {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 24px
+        }
+
+        .pn a,
+        .back {
+            color: var(--ac);
+            text-decoration: none;
+            font-size: 14px
+        }
+
+        @media(max-width:760px) {
+            body {
+                flex-direction: column
+            }
+
+            nav {
+                position: static;
+                width: 100%;
+                height: auto;
+                max-height: 55vh
+            }
+
+            main {
+                padding: 20px 16px 40px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <h1><a href="#">CSS Bilgi Laboratuvarı</a></h1>
+        <div id="list"></div>
+    </nav>
+    <main></main>
+    <script>
+        const $ = s => document.querySelector(s), S = ['top', 'right', 'bottom', 'left'], TR = ['Üst', 'Sağ', 'Alt', 'Sol'], COL = ['var(--c0)', 'var(--c1)', 'var(--c2)', 'var(--c3)'];
+        const fmt = s => s.replace(/`([^`]+)`/g, '<code>$1</code>');
+        const tok = (t, s) => `<b class=tk style="background:linear-gradient(90deg,${COL[s[0]]} 50%,${COL[s[s.length - 1]]} 50%) bottom/100% 3px no-repeat">${t}</b>`;
+        function box(k, v) {
+            const st = [`top:0;left:0;right:0;height:${v[0]}px`, `top:${v[0]}px;bottom:${v[2]}px;right:0;width:${v[1]}px`, `bottom:0;left:0;right:0;height:${v[2]}px`, `top:${v[0]}px;bottom:${v[2]}px;left:0;width:${v[3]}px`];
+            const lb = v.map((n, i) => n ? `<i class=sl style="${st[i]};background:color-mix(in srgb,${COL[i]} 30%,transparent);color:${COL[i]}">${n}</i>` : '').join('');
+            return `<div class="bx ${k == 'padding' ? 'pad' : 'mar'}" style="padding:${v.join('px ')}px">${lb}<div class=in>${k == 'padding' ? 'içerik' : 'öğe'}</div></div>`
+        }
+        const G = [{ id: 'y', n: 'Yönler ve noktalar' }, { id: 'k', n: 'Kutu modeli' }, { id: 'p', n: 'Padding (iç boşluk)' }, { id: 'm', n: 'Margin (dış boşluk)' }, { id: 'r', n: 'Border-radius (köşe)' }];
+        const T = [];
+        const svg = `<svg width="520" viewBox="0 0 520 280" font-family="system-ui,sans-serif" font-size="14" role="img" aria-label="top right bottom left yönleri"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mu)"/></marker></defs><rect x="10" y="10" width="500" height="260" rx="8" fill="none" stroke="var(--mu)" stroke-dasharray="6 4"/><rect x="190" y="100" width="140" height="80" rx="8" fill="var(--ct)" stroke="var(--c1)" stroke-width="2"/><text x="260" y="134" text-anchor="middle" fill="var(--tx)" font-weight="600">Element</text><text x="260" y="154" text-anchor="middle" fill="var(--tx)" font-size="12">position: absolute</text><g stroke="var(--mu)" stroke-width="1.5" marker-end="url(#a)"><line x1="260" y1="98" x2="260" y2="14"/><line x1="260" y1="182" x2="260" y2="266"/><line x1="188" y1="140" x2="14" y2="140"/><line x1="332" y1="140" x2="506" y2="140"/></g><g font-weight="600"><text x="274" y="48" fill="var(--c0)">top</text><text x="274" y="66" fill="var(--c0)" font-size="12">Üst</text><text x="274" y="228" fill="var(--c2)">bottom</text><text x="274" y="246" fill="var(--c2)" font-size="12">Alt</text><text x="100" y="116" text-anchor="middle" fill="var(--c3)">left</text><text x="100" y="134" text-anchor="middle" fill="var(--c3)" font-size="12">Sol</text><text x="420" y="116" text-anchor="middle" fill="var(--c1)">right</text><text x="420" y="134" text-anchor="middle" fill="var(--c1)" font-size="12">Sağ</text></g></svg>`;
+        const pts = [['Sol Üst', 'top:0;left:0', 'top:0; left:0'], ['Sağ Üst', 'top:0;right:0', 'top:0; right:0'], ['Sol Alt', 'bottom:0;left:0', 'bottom:0; left:0'], ['Sağ Alt', 'bottom:0;right:0', 'bottom:0; right:0'], ['Merkez', 'top:50%;left:50%;transform:translate(-50%,-50%)', 'top:50%; left:50%']];
+        const kutu = () => `<div class=L style="background:var(--mg);border:1.5px dashed var(--c3)"><span>margin <small>dış boşluk</small></span><div class=L style="background:var(--bd);border:3px solid var(--bo)"><span>border <small>kenarlık</small></span><div class=L style="background:var(--pd)"><span>padding <small>iç boşluk</small></span><div class=in>content (içerik)</div></div></div></div>`;
+        T.push(
+            {
+                g: 'y', id: 'yonler', t: 'Yönler', cmd: 'top right bottom left', z: .42, h: () => svg,
+                code: `.kapsayici { position: relative; }\n.element   { position: absolute; top: 20px; left: 30px; }`,
+                d: '`top`, `right`, `bottom`, `left`, `position` değeri `absolute`, `relative`, `fixed` veya `sticky` olan bir öğenin kapsayıcısının hangi kenarından ne kadar uzakta duracağını belirler. Varsayılan `static` öğelerde çalışmaz. Kapsayıcıya `position: relative` verirsen absolute öğe ona göre konumlanır.'
+            },
+            {
+                g: 'y', id: 'noktalar', t: 'Noktalar (köşeler)', cmd: 'top + left, bottom + right…', z: .4,
+                h: () => `<div class=pt>${pts.map(([n, s, c]) => `<div style="${s}">${n}<small>${c}</small></div>`).join('')}</div>`,
+                code: `.sol-ust { top: 0; left: 0; }\n.sag-alt { bottom: 0; right: 0; }\n.merkez  { top: 50%; left: 50%; transform: translate(-50%, -50%); }`,
+                d: 'İki yönü birlikte yazınca bir köşe noktası oluşur: `top` + `left` sol üst, `bottom` + `right` sağ alt. Ortalamak için `top: 50%; left: 50%` yazılır, sonra `transform: translate(-50%, -50%)` ile öğe kendi yarı boyu kadar geri çekilir.'
+            },
+            {
+                g: 'k', id: 'kutu', t: 'Kutu mantığı', cmd: 'content · padding · border · margin', z: .5, h: kutu,
+                code: `.kutu {\n  width: 200px;\n  padding: 30px;\n  border: 3px solid;\n  margin: 30px;\n}`,
+                d: 'Her HTML öğesi iç içe dört katmandan oluşan bir kutudur: en içte içerik (content), sonra iç boşluk (padding), kenarlık (border) ve en dışta dış boşluk (margin). Ekranda kapladığı alan bunların toplamıdır. `box-sizing: border-box` yazarsan `width` değeri padding ve border\'ı da kapsar.'
+            });
+        function fam(P, g) {
+            const eq = (a) => a;
+            T.push(...[
+                { id: 'yon', t: 'Yön yön yazım', cmd: `${P}-top, ${P}-left…`, v: [30, 50, 70, 90], code: S.map((s, i) => `${P}-${s}: ${tok([30, 50, 70, 90][i] + 'px', '' + i)};`).join('\n'), d: `Her yönü ayrı bir özellikle yazarsın. En uzun ama en anlaşılır yoldur. Yalnızca tek bir yönü değiştirmek için de bunu kullanırsın, örneğin \`${P}-left: 60px;\`.` },
+                { id: '4', t: "4'lü kullanım", cmd: `${P}: 20px 40px 60px 80px`, v: [20, 40, 60, 80], code: `${P}: ${tok('20px', '0')} ${tok('40px', '1')} ${tok('60px', '2')} ${tok('80px', '3')};`, d: "Dört değer saat yönünde okunur: üst, sağ, alt, sol. Saatin 12'sinden başlayıp döndüğünü düşünün." },
+                { id: '3', t: "3'lü kullanım", cmd: `${P}: 20px 50px 70px`, v: [20, 50, 70, 50], code: `${P}: ${tok('20px', '0')} ${tok('50px', '13')} ${tok('70px', '2')};`, cm: `${P}: 20px 50px 70px 50px`, d: 'İlk değer üst, ikinci değer hem sağ hem sol, üçüncü değer alt olur. Sağ ve sol aynı olduğunda kısaltmanın en kullanışlı hâlidir.' },
+                { id: '2', t: "2'li kullanım", cmd: `${P}: 30px 70px`, v: [30, 70, 30, 70], code: `${P}: ${tok('30px', '02')} ${tok('70px', '13')};`, cm: `${P}: 30px 70px 30px 70px`, d: 'İlk değer üst ve alt (dikey), ikinci değer sağ ve sol (yatay) için geçerlidir. En çok kullanılan kısaltmadır.' },
+                { id: '1', t: 'Tek değer', cmd: `${P}: 40px`, v: [40, 40, 40, 40], code: `${P}: ${tok('40px', '0123')};`, cm: `${P}: 40px 40px 40px 40px`, d: 'Tek değer dört yöne birden aynı şekilde uygulanır.' },
+                { id: 'inline', t: `${P}-inline`, cmd: `${P}-inline: 30px 70px`, v: [0, 70, 0, 30], code: `${P}-inline: ${tok('30px', '3')} ${tok('70px', '1')};`, cm: `${P}-left: 30px; ${P}-right: 70px;`, d: `\`inline\` yazı yönündeki yatay ekseni anlatır. İlk değer başlangıç (sol), ikinci değer bitiş (sağ) tarafıdır. Tek değer yazarsan iki yana aynı değer gider: \`${P}-inline: 50px;\`. Sağdan sola yazılan dillerde yönler kendiliğinden ters döner.` },
+                { id: 'block', t: `${P}-block`, cmd: `${P}-block: 30px 60px`, v: [30, 0, 60, 0], code: `${P}-block: ${tok('30px', '0')} ${tok('60px', '2')};`, cm: `${P}-top: 30px; ${P}-bottom: 60px;`, d: `\`block\` dikey ekseni anlatır: ilk değer üst, ikinci değer alt. Tek değerde ikisine de aynı değer uygulanır: \`${P}-block: 40px;\`.` }
+            ].map(o => ({ g, p: P, ...o, id: P[0] + '-' + o.id })))
+        }
+        fam('padding', 'p'); fam('margin', 'm');
+        T.push({
+            g: 'm', id: 'm-auto', t: 'margin: 0 auto (ortalama)', cmd: 'margin: 0 auto', z: .45,
+            h: () => `<div class=par><div class=in style="width:140px;margin:0 auto;border:2px solid var(--bo)">öğe</div></div>`,
+            code: `.oge { width: 140px; margin: ${tok('0', '02')} ${tok('auto', '13')}; }`,
+            d: 'Genişliği belli bir blok öğede sağ ve sol `margin` değerine `auto` verirsen kalan boşluk iki yana eşit paylaşılır ve öğe yatayda ortalanır. Üstteki `0`, dikey margin\'ın olmadığını söyler.'
+        });
+        T.push({
+            g: 'r', id: 'radius', t: 'border-radius', cmd: '1, 2, 3 ve 4 değer', z: .55,
+            h: () => `<div class=rg>${[['Tek', '30px'], ["2'li", '10px 40px'], ["3'lü", '10px 40px 20px'], ["4'lü", '10px 40px 20px 0']].map(([n, r]) => `<div><i style="border-radius:${r}"></i>${n}<br>${r}</div>`).join('')}</div>`,
+            code: `border-radius: 30px;\nborder-radius: 10px 40px;\nborder-radius: 10px 40px 20px;\nborder-radius: 10px 40px 20px 0;`,
+            d: 'Köşe yuvarlama da aynı kısaltma mantığıyla çalışır, ama yönler yerine köşeler sayılır. 4 değerde sıra saat yönündedir: sol üst, sağ üst, sağ alt, sol alt. 2 değerde ilki sol üst ve sağ alt, ikincisi sağ üst ve sol alt köşeye gider. Kareye `50%` verirsen daire olur.'
+        });
+        T.forEach(t => { if (!t.h) t.h = () => box(t.p, t.v) });
+        const lg = () => `<div class=lg>${S.map((s, i) => `<span><i style="background:${COL[i]}"></i>${s} (${TR[i]})</span>`).join('')}</div>`;
+        function detail(t) {
+            const i = T.indexOf(t), p = T[i - 1], n = T[i + 1];
+            return `<a class=back href="#">← Tüm konular</a><h2>${t.t}</h2><div class=stage>${t.h()}</div>${t.p ? lg() : ''}<pre class=code>${t.code}${t.cm ? `\n<span class=cm>/* Eşdeğeri: ${t.cm} */</span>` : ''}</pre><p class=lead>${fmt(t.d)}</p><div class=pn>${p ? `<a href="#${p.id}">← ${p.t}</a>` : '<i></i>'}${n ? `<a href="#${n.id}">${n.t} →</a>` : ''}</div>`
+        }
+        function home(o) { return `<h1 class=t>CSS Bilgi Laboratuvarı</h1><p class=lead>Soldan bir komut seç, sağda açılan görsellerden birine tıkla ve konunun anlatımına geç.</p>` + G.filter(g => !o || g.id == o).map(g => `<h3>${g.n}</h3><div class=grid>${T.filter(t => t.g == g.id).map(t => `<a class=card href="#${t.id}"><div class=th><div style="--z:${t.z || .5}">${t.h()}</div></div><p>${t.t}<small>${t.cmd}</small></p></a>`).join('')}</div>`).join('') }
+        let open = null;
+        function render() {
+            const t = T.find(x => x.id == location.hash.slice(1)); if (t) open = t.g;
+            $('#list').innerHTML = G.map(g => `<div class="g${open == g.id ? ' open' : ''}"><button data-g=${g.id} aria-expanded="${open == g.id}">${g.n}<span>›</span></button><div class=sub>${T.filter(x => x.g == g.id).map(x => `<a href="#${x.id}"${x == t ? ' class=on' : ''}>${x.t}</a>`).join('')}</div></div>`).join('');
+            $('main').innerHTML = t ? detail(t) : home(open); scrollTo(0, 0)
+        }
+        $('#list').onclick = e => { const b = e.target.closest('button'); if (!b) return; open = open == b.dataset.g ? null : b.dataset.g; if (location.hash) location.hash = ''; else render() };
+        addEventListener('hashchange', render); render();
+    </script>
+</body>
+
+</html>
